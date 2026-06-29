@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>MLP Farm Feed Schedule</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #1a1625;
+  }
+
+  .frame-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #1a1625;
+  }
+
+  iframe {
+    position: absolute;
+    top: -60px;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh + 60px);
+    border: none;
+    background: #1a1625;
+  }
+</style>
+</head>
+<body>
+  <div class="frame-container">
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbwVOdGwKXctdA5mPC1vsI_XW49SO5ZLGppb4VCmZU4JbyuaUIWYkQvoF-yw08RTwQ30/exec"
+      title="MLP Farm Feed Schedule"
+      scrolling="no">
+    </iframe>
+  </div>
+
+<script>
+  (function scheduleDailyReload() {
+    const TARGET_HOUR = 0;
+    const TARGET_MINUTE = 5;
+
+    const now = new Date();
+    const next = new Date(now);
+    next.setHours(TARGET_HOUR, TARGET_MINUTE, 0, 0);
+
+    if (next.getTime() <= now.getTime()) {
+      next.setDate(next.getDate() + 1);
+    }
+
+    const msUntilReload = next.getTime() - now.getTime();
+    console.log('Next reload:', next.toLocaleString('th-TH'));
+
+    setTimeout(function() {
+      location.reload();
+    }, msUntilReload);
+  })();
+</script>
+</body>
+</html>
